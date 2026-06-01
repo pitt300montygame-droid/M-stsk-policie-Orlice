@@ -1,0 +1,2 @@
+import { getRecords } from '@/lib/data';
+export default async function Page(){const records=await getRecords();return <><h1>Zápisy z Discordu</h1><table className="table"><thead><tr><th>Typ</th><th>Člen</th><th>Text</th><th>Datum</th></tr></thead><tbody>{records.map((r:any)=><tr key={r.id}><td>{r.type}</td><td>{r.member_name}</td><td>{r.raw_text}</td><td>{new Date(r.created_at).toLocaleString('cs-CZ')}</td></tr>)}</tbody></table></>}
